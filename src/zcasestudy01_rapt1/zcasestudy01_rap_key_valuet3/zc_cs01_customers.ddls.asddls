@@ -12,7 +12,7 @@
 @ObjectModel: {
   sapObjectNodeType.name: 'ZCS01_CUSTOMERS'
 }
-@AccessControl.authorizationCheck: #MANDATORY
+@AccessControl.authorizationCheck: #MANDATORY 
 define root view entity ZC_CS01_CUSTOMERS
   provider contract transactional_query
   as projection on ZR_CS01_CUSTOMERS as Customer

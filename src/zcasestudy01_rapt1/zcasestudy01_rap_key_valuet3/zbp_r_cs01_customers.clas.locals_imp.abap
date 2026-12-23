@@ -53,6 +53,20 @@ CLASS lhc_zr_cs01_customers IMPLEMENTATION.
 
     ENDIF.
 
+    " Berechtigung zum Stornieren von Bestellungen prüfen.
+    IF requested_authorizations-%action-CancelOrders = if_abap_behv=>mk-on.
+
+      AUTHORITY-CHECK OBJECT 'ZCS1CANCEL'
+        ID 'ACTVT' FIELD '16'.
+
+      IF sy-subrc = 0.
+        result-%action-CancelOrders = if_abap_behv=>auth-allowed.
+      ELSE.
+        result-%action-CancelOrders = if_abap_behv=>auth-unauthorized.
+      ENDIF.
+
+    ENDIF.
+
   ENDMETHOD.
 
   METHOD setCity.
@@ -484,13 +498,13 @@ CLASS lhc_zr_cs01_customers IMPLEMENTATION.
     zcl_cs1_statistics_factory=>get_instance_checked(
       IMPORTING eo_statistics = DATA(lo_stat)
                 ev_reason     = DATA(lv_reason) ).
-                    DATA(lv_date) = cl_abap_context_info=>get_system_date( ).
+    DATA(lv_date) = cl_abap_context_info=>get_system_date( ).
     DATA lv_year TYPE gjahr.
     lv_year = lv_date(4).
 
     LOOP AT lt_customers INTO DATA(ls_customer).
 
-            IF lo_stat IS NOT BOUND.
+      IF lo_stat IS NOT BOUND.
         APPEND VALUE #( %tky = ls_customer-%tky ) TO failed-customer.
         APPEND VALUE #(
           %tky = ls_customer-%tky
