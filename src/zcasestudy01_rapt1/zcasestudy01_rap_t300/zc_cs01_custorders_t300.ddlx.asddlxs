@@ -1,0 +1,105 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'Customerid'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'Customerid'
+
+annotate view ZC_CS01_CUSTORDERS_T300 with
+{
+  // Bestellinformationen in übersichtliche Bereiche gruppieren.
+  @UI.facet: [
+    {
+      label: 'Allgemeine Informationen',
+      id: 'GeneralInfo',
+      purpose: #STANDARD,
+      position: 10,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'GeneralFG'
+    },
+    {
+      label: 'Beträge & Rabatt',
+      id: 'PricingInfo',
+      purpose: #STANDARD,
+      position: 20,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'PricingFG'
+    },
+    {
+      label: 'Verwaltung',
+      id: 'AdminInfo',
+      purpose: #STANDARD,
+      position: 30,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'AdminFG'
+    },
+    {
+      label: 'Elemente',
+      id: 'Items',
+      purpose: #STANDARD,
+      position: 40,
+      type: #LINEITEM_REFERENCE,
+      targetElement: '_OrderItems'
+    }
+  ]
+
+  @UI.fieldGroup: [ { qualifier: 'GeneralFG', position: 10 } ]
+  @UI.lineItem: [ { position: 10 } ]
+  @UI.selectionField: [ { position: 10 } ]
+  Customerid;
+
+  @UI.fieldGroup: [ { qualifier: 'GeneralFG', position: 20 } ]
+  @UI.lineItem: [ { position: 20 } ]
+  @UI.selectionField: [ { position: 20 } ]
+  Orderid;
+
+  @UI.fieldGroup: [ { qualifier: 'GeneralFG', position: 30 } ]
+  @UI.lineItem: [ { position: 30 } ]
+  @UI.selectionField: [ { position: 30 } ]
+  OrderDate;
+
+  @UI.fieldGroup: [ { qualifier: 'PricingFG', position: 10 } ]
+  @UI.lineItem: [ { position: 40 } ]
+  @UI.selectionField: [ { position: 40 } ]
+  OrderTotal;
+
+  @UI.fieldGroup: [ { qualifier: 'PricingFG', position: 20 } ]
+  @UI.lineItem: [ { position: 50 } ]
+  @UI.selectionField: [ { position: 50 } ]
+  Discount;
+
+  @UI.fieldGroup: [ { qualifier: 'GeneralFG', position: 50 } ]
+  @UI.lineItem: [ { position: 60 } ]
+  @UI.selectionField: [ { position: 60 } ]
+  Info;
+
+  @UI.fieldGroup: [ { qualifier: 'GeneralFG', position: 40 } ]
+  @UI.lineItem: [ { position: 70 } ]
+  @UI.selectionField: [ { position: 70 } ]
+  Status;
+
+  @UI.fieldGroup: [ { qualifier: 'AdminFG', position: 10 } ]
+  @UI.lineItem: [ { position: 80 } ]
+  @UI.selectionField: [ { position: 80 } ]
+  CreatedBy;
+
+  @UI.fieldGroup: [ { qualifier: 'AdminFG', position: 20 } ]
+  @UI.lineItem: [ { position: 90 } ]
+  @UI.selectionField: [ { position: 90 } ]
+  CreatedAt;
+
+  @UI.fieldGroup: [ { qualifier: 'AdminFG', position: 30 } ]
+  @UI.lineItem: [ { position: 100 } ]
+  @UI.selectionField: [ { position: 100 } ]
+  LocalLastChangedBy;
+
+  @UI.fieldGroup: [ { qualifier: 'AdminFG', position: 40 } ]
+  @UI.lineItem: [ { position: 110 } ]
+  @UI.selectionField: [ { position: 110 } ]
+  LocalLastChangedAt;
+
+  @UI.fieldGroup: [ { qualifier: 'AdminFG', position: 50 } ]
+  @UI.lineItem: [ { position: 120 } ]
+  @UI.selectionField: [ { position: 120 } ]
+  LastChangedAt;
+}
